@@ -49,7 +49,7 @@ export function TileDebtTeaser({ showHeader = true }: { showHeader?: boolean }) 
   }, [reduce])
 
   return (
-    <div className="relative overflow-hidden rounded-xl border bg-card p-5 sm:p-6">
+    <div className="clay-card relative overflow-hidden p-5 sm:p-6">
       {showHeader ? (
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -87,10 +87,10 @@ export function TileDebtTeaser({ showHeader = true }: { showHeader?: boolean }) 
               animate={{ opacity: gone ? 0.18 : 1, scale: gone ? 0.94 : 1 }}
               transition={{ duration: 0.4 }}
               className={cn(
-                'flex aspect-[16/10] items-center justify-center rounded-lg border font-mono text-xs',
+                'flex aspect-[16/10] items-center justify-center rounded-2xl font-mono text-xs font-semibold',
                 gone
-                  ? 'border-border bg-muted/40 text-muted-foreground line-through'
-                  : 'border-primary/25 bg-primary/[0.07] text-foreground'
+                  ? 'bg-muted/60 text-muted-foreground line-through shadow-inner'
+                  : 'clay-card !rounded-2xl bg-primary/10 text-primary'
               )}
             >
               {gone ? 'PAID' : `T-${t}`}

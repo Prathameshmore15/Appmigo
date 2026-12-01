@@ -20,9 +20,7 @@ export default function NewsPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b">
-        <div className="hero-grid hero-fade-mask absolute inset-0" aria-hidden="true" />
-        <div className="hero-atmosphere absolute inset-0" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border/60">
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -46,7 +44,7 @@ export default function NewsPage() {
             {newsArticles.map((article) => (
               <StaggerChild key={article.id}>
                 <Link href={`/news/${article.id}`} className="group block h-full">
-                  <article className="h-full rounded-xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg">
+                  <article className="clay-card h-full p-6 transition-transform duration-300 hover:-translate-y-1">
                     <div className="mb-4 flex items-center gap-2">
                       <Badge variant={categoryColors[article.category]} className="text-xs">
                         {article.category}

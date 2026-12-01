@@ -2,9 +2,9 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
 const variants = {
-  primary: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active active:scale-[0.97] disabled:bg-primary-disabled disabled:opacity-50 shadow-sm hover:shadow-md hover:-translate-y-px',
-  secondary: 'bg-secondary text-on-secondary hover:brightness-95 active:brightness-90 active:scale-[0.97]',
-  accent: 'bg-accent text-on-accent hover:bg-accent-hover active:brightness-95 active:scale-[0.97]',
+  primary: 'bg-primary text-on-primary clay-btn-primary hover:bg-primary-hover active:bg-primary-active active:translate-y-0.5 active:scale-[0.98] disabled:bg-primary-disabled disabled:opacity-50 hover:-translate-y-0.5',
+  secondary: 'bg-secondary text-on-secondary clay-btn-secondary hover:brightness-97 active:translate-y-0.5 active:scale-[0.98] hover:-translate-y-0.5',
+  accent: 'bg-accent text-on-accent clay-btn-primary hover:bg-accent-hover active:translate-y-0.5 active:scale-[0.98] hover:-translate-y-0.5',
   ghost: 'bg-transparent text-foreground hover:bg-muted active:bg-border/50 active:scale-[0.98]',
   destructive: 'bg-destructive text-destructive-foreground hover:brightness-95 active:scale-[0.97]',
   link: 'text-primary underline-offset-4 hover:underline bg-transparent',
@@ -30,7 +30,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+          'inline-flex items-center justify-center rounded-2xl font-semibold transition-all duration-200 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           variants[variant],
           sizes[size],
           loading && 'opacity-80 cursor-wait',

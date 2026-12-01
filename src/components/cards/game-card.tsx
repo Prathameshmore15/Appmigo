@@ -45,25 +45,14 @@ export function GameCard({ game, index = 0 }: { game: Game; index?: number }) {
           transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ transformStyle: 'preserve-3d' }}
         >
-          <Card className="overflow-hidden transition-[box-shadow,border-color] duration-300 group-hover:border-primary/30 group-hover:shadow-xl">
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-primary/20 via-accent/5 to-primary/5 dark:from-primary/30 dark:via-accent/10 dark:to-primary/10">
-              <div
-                className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{
-                  background: 'radial-gradient(320px circle at 50% 0%, rgba(5,150,105,0.16), transparent 70%)',
-                }}
-              />
+          <Card className="overflow-hidden">
+            <div className="relative aspect-[2/1] overflow-hidden bg-muted/60">
               <img
-                src="/appmigo-icon.svg"
-                alt=""
+                src={game.featureGraphic || game.screenshots?.[0] || game.imageUrl}
+                alt={`${game.title} feature graphic`}
                 loading="lazy"
-                className="h-16 w-16 opacity-30 transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-50"
+                className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
               />
-              {game.status === 'upcoming' && (
-                <span className="absolute right-3 top-3 rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent">
-                  Soon
-                </span>
-              )}
             </div>
             <CardContent className="space-y-3.5 p-5">
               <div className="flex items-start justify-between gap-2">
@@ -82,9 +71,14 @@ export function GameCard({ game, index = 0 }: { game: Game; index?: number }) {
                   <span className="font-mono text-xs text-muted-foreground">IN DEVELOPMENT</span>
                 ) : (
                   <div className="flex items-center gap-1 text-sm">
-                    <Star className="h-3.5 w-3.5 fill-warning text-warning" />
-                    <span className="text-xs font-medium">{game.rating}</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">· v{game.version}</span>
+                    {game.rating > 0 && (
+                      <>
+                        <Star className="h-3.5 w-3.5 fill-warning text-warning" />
+                        <span className="text-xs font-medium">{game.rating}</span>
+                        <span className="font-mono text-[11px] text-muted-foreground">·</span>
+                      </>
+                    )}
+                    <span className="font-mono text-[11px] text-muted-foreground">v{game.version}</span>
                   </div>
                 )}
                 <span className="flex items-center gap-1 text-xs font-medium text-primary transition-all duration-300 group-hover:gap-2">

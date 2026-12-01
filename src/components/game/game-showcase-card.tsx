@@ -9,23 +9,17 @@ import { Badge } from '@/components/ui/badge'
 import { TileDebtTeaser } from '@/components/game/tile-debt-teaser'
 import type { Game } from '@/data/games'
 
-function monogram(title: string): string {
-  const words = title.split(' ').filter(Boolean)
-  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase()
-  return title.slice(0, 2).toUpperCase()
-}
-
 function GameVisual({ game }: { game: Game }) {
   const upcoming = game.status === 'upcoming'
 
-  if (game.screenshots?.[0] && !upcoming) {
+  if ((game.featureGraphic || game.screenshots?.[0]) && !upcoming) {
     return (
-      <div className="relative aspect-video overflow-hidden">
+      <div className="relative aspect-[2/1] overflow-hidden">
         <img
-          src={game.screenshots[0]}
-          alt={`${game.title} screenshot`}
+          src={game.featureGraphic || game.screenshots?.[0]}
+          alt={`${game.title} feature graphic`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -45,12 +39,7 @@ function GameVisual({ game }: { game: Game }) {
   }
 
   return (
-    <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-primary/20 via-accent/5 to-primary/5 dark:from-primary/30 dark:via-accent/10 dark:to-primary/10">
-      <div
-        className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(420px circle at 50% 0%, rgba(5,150,105,0.18), transparent 70%)' }}
-        aria-hidden="true"
-      />
+    <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-muted/60">
       <img
         src={game.imageUrl}
         alt=""
@@ -100,7 +89,7 @@ export function GameShowcaseCard({ game, index = 0 }: { game: Game; index?: numb
         style={{ transformStyle: 'preserve-3d' }}
         className="h-full"
       >
-        <Card className="group flex h-full flex-col overflow-hidden transition-[box-shadow,border-color] duration-300 hover:border-primary/30 hover:shadow-xl">
+        <Card className="group flex h-full flex-col overflow-hidden">
           <Link
             href={`/games/${game.id}`}
             aria-label={`View ${game.title} details`}
@@ -111,17 +100,12 @@ export function GameShowcaseCard({ game, index = 0 }: { game: Game; index?: numb
 
           <div className="flex flex-1 flex-col p-6 sm:p-7">
             <div className="flex items-center gap-3.5">
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-heading text-sm font-bold"
-                style={
-                  upcoming
-                    ? { background: 'rgba(184,134,11,0.12)', color: 'var(--color-accent)' }
-                    : { background: 'rgba(5,150,105,0.1)', color: 'var(--color-primary)' }
-                }
-                aria-hidden="true"
-              >
-                {monogram(game.title)}
-              </span>
+              <img
+                src={game.imageUrl}
+                alt={`${game.title} icon`}
+                loading="lazy"
+                className="h-12 w-12 shrink-0 rounded-2xl object-cover shadow-md"
+              />
               <div className="min-w-0">
                 <Link
                   href={`/games/${game.id}`}
@@ -156,9 +140,14 @@ export function GameShowcaseCard({ game, index = 0 }: { game: Game; index?: numb
                 ) : (
                   <>
                     <span className="inline-flex items-center gap-1.5 text-sm">
-                      <Star className="h-4 w-4 fill-warning text-warning" />
-                      <span className="font-semibold">{game.rating}</span>
-                      <span className="font-mono text-xs text-muted-foreground">· v{game.version}</span>
+                      {game.rating > 0 && (
+                        <>
+                          <Star className="h-4 w-4 fill-warning text-warning" />
+                          <span className="font-semibold">{game.rating}</span>
+                          <span className="font-mono text-xs text-muted-foreground">·</span>
+                        </>
+                      )}
+                      <span className="font-mono text-xs text-muted-foreground">v{game.version}</span>
                     </span>
                     <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                       {game.genre}

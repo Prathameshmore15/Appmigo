@@ -9,8 +9,6 @@ import { Timeline } from '@/components/timeline'
 import { Accordion } from '@/components/ui/accordion'
 import { ScrollReveal } from '@/components/motion/scroll-reveal'
 import { SectionHeading } from '@/components/ui/section-heading'
-import { InteractiveGamePreview } from '@/components/game/interactive-game-preview'
-import { TileDebtTeaser } from '@/components/game/tile-debt-teaser'
 import { games, getGameBySlug } from '@/data/games'
 import { getReleasesByGame } from '@/data/releases'
 import { getFAQsByGame } from '@/data/faqs'
@@ -47,19 +45,28 @@ export default async function GameDetailPage({ params }: PageProps) {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b">
-        <div className="hero-grid hero-fade-mask absolute inset-0" aria-hidden="true" />
-        <div className="hero-atmosphere absolute inset-0" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border/60">
         <div className="relative mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <Link href="/games" className="link-underline inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Back to Games
           </Link>
           <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
             <div className="lg:col-span-3">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-primary">
-                {isUpcoming ? 'Coming soon' : game.genre}
-              </p>
-              <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight sm:text-5xl">{game.title}</h1>
+              <div className="flex items-center gap-4">
+                <div className="clay-card !rounded-2xl shrink-0 overflow-hidden p-1.5">
+                  <img
+                    src={game.imageUrl}
+                    alt={`${game.title} icon`}
+                    className="h-16 w-16 rounded-xl object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-primary">
+                    {isUpcoming ? 'Coming soon' : game.genre}
+                  </p>
+                  <h1 className="mt-1 font-heading text-4xl font-bold tracking-tight sm:text-5xl">{game.title}</h1>
+                </div>
+              </div>
               <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{game.description}</p>
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <Badge variant="primary">{game.genre}</Badge>
@@ -67,10 +74,12 @@ export default async function GameDetailPage({ params }: PageProps) {
                   <Badge variant="accent">Coming Soon</Badge>
                 ) : (
                   <>
-                    <span className="inline-flex items-center gap-1 text-sm">
-                      <Star className="h-4 w-4 fill-warning text-warning" />
-                      <span className="font-medium">{game.rating}</span>
-                    </span>
+                    {game.rating > 0 && (
+                      <span className="inline-flex items-center gap-1 text-sm">
+                        <Star className="h-4 w-4 fill-warning text-warning" />
+                        <span className="font-medium">{game.rating}</span>
+                      </span>
+                    )}
                     <span className="font-mono text-xs text-muted-foreground">v{game.version}</span>
                     <span className="font-mono text-xs text-muted-foreground">· {game.releaseDate}</span>
                   </>
@@ -96,17 +105,18 @@ export default async function GameDetailPage({ params }: PageProps) {
               </div>
             </div>
             <div className="lg:col-span-2">
-              {game.id === 'speed-memory' ? (
-                <InteractiveGamePreview compact />
-              ) : game.id === 'tile-debt' ? (
-                <TileDebtTeaser />
-              ) : game.screenshots?.[0] ? (
-                <div className="aspect-video overflow-hidden rounded-xl border">
-                  <img src={game.screenshots[0]} alt={`${game.title} screenshot`} loading="lazy" className="h-full w-full object-cover" />
+              {game.screenshots?.[0] ? (
+                <div className="clay-card overflow-hidden p-3">
+                  <img
+                    src={game.screenshots[0]}
+                    alt={`${game.title} screenshot`}
+                    loading="lazy"
+                    className="aspect-video w-full rounded-2xl object-cover"
+                  />
                 </div>
               ) : (
-                <div className="flex aspect-video items-center justify-center rounded-xl border bg-gradient-to-br from-primary/20 via-accent/10 to-primary/5">
-                  <img src="/appmigo-icon.svg" alt="" loading="lazy" className="h-24 w-24 opacity-20" />
+                <div className="clay-card flex aspect-video items-center justify-center p-4">
+                  <img src={game.imageUrl || '/appmigo-icon.svg'} alt={game.title} loading="lazy" className="h-24 w-24 rounded-2xl object-cover" />
                 </div>
               )}
             </div>
@@ -117,10 +127,20 @@ export default async function GameDetailPage({ params }: PageProps) {
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
           <div className="space-y-12 lg:col-span-2">
-            {game.screenshots && game.screenshots.length > 0 && game.id !== 'speed-memory' && game.id !== 'tile-debt' && (
+            {game.screenshots && game.screenshots.length > 1 && (
               <ScrollReveal>
-                <div className="aspect-video overflow-hidden rounded-xl border">
-                  <img src={game.screenshots[0]} alt={`${game.title} screenshot`} loading="lazy" className="h-full w-full object-cover" />
+                <h2 className="font-heading text-xl font-semibold">Screenshots</h2>
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {game.screenshots.map((shot, idx) => (
+                    <div key={shot} className="clay-card !rounded-2xl overflow-hidden p-2.5">
+                      <img
+                        src={shot}
+                        alt={`${game.title} screenshot ${idx + 1}`}
+                        loading="lazy"
+                        className="aspect-video w-full rounded-xl object-cover"
+                      />
+                    </div>
+                  ))}
                 </div>
               </ScrollReveal>
             )}
@@ -132,10 +152,10 @@ export default async function GameDetailPage({ params }: PageProps) {
 
             <ScrollReveal>
               <h2 className="font-heading text-xl font-semibold">Features</h2>
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {game.features.map((f) => (
-                  <div key={f} className="flex items-center gap-2.5 rounded-lg border bg-card px-3.5 py-2.5 text-sm">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  <div key={f} className="clay-card !rounded-2xl flex items-center gap-2.5 px-4 py-3 text-sm font-medium">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
                     {f}
                   </div>
                 ))}

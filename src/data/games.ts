@@ -11,6 +11,7 @@ export interface Game {
   developer: string
   features: string[]
   imageUrl: string
+  featureGraphic?: string
   playStoreUrl: string
   packageName: string
   status?: 'published' | 'upcoming'
@@ -30,12 +31,18 @@ export const games: Game[] = [
     releaseDate: '2026',
     developer: 'Appmigo',
     features: ['5 Game Modes', '3 Difficulty Levels', '12+ Icon Packs', '28+ Achievements', 'Offline Play', 'Dark/Light Theme'],
-    imageUrl: '/images/game-speed-memory.svg',
+    imageUrl: 'https://play-lh.googleusercontent.com/rW_A_K9Lja4QiKXXJCo0GJGXYivHXJv-1bP6mJPmiU34KaQMVwO0TdNR7ouTg8KX2NXmR_e-5HG2e_qu3Mhv=w480-h960',
+    featureGraphic: 'https://play-lh.googleusercontent.com/cn7Ps2VWXAwuG5aXMRCIJBY_ExWJD9fcx5pbIp1WyAiYuPfRC3r1qinXzWGr07dLSR5QDQUm8BAHljwiz2Sw4w=w1052-h592',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.appmigo.speedmemorychallenge',
     packageName: 'com.appmigo.speedmemorychallenge',
     status: 'published',
     screenshots: [
-      'https://play-lh.googleusercontent.com/cn7Ps2VWXAwuG5aXMRCIJBY_ExWJD9fcx5pbIp1WyAiYuPfRC3r1qinXzWGr07dLSR5QDQUm8BAHljwiz2Sw4w=w1052-h592-rw',
+      'https://play-lh.googleusercontent.com/r7oQYMaTO7OGhgCUymIa5zFsH-Ib0jkF_9TVvGugQsRE3ePfEqeLl_mj3aUzOAA7aDOXrC8bc-kLrPWHFgsJZQ=w1052-h592',
+      'https://play-lh.googleusercontent.com/FxNfDswYQNFU3SKJIIxl_hDQmsinhnB7UNlL8rYgZozG8-_2eaA_dkrO7KJ0hib2-YIzX8zczsIBFtk_oyPuW9c=w1052-h592',
+      'https://play-lh.googleusercontent.com/4A5N6LFsvFYYGsW0ltvowXHREZJk9hPB4G2qIDe6J6hKoAr4Pbqu8MkblAmnr17S1loUQ95T1kUONMUNwDfiVQ=w1052-h592',
+      'https://play-lh.googleusercontent.com/CcmfFC7sOum3LfIm_YAyxScK2iRvsJar0f2bxl1Uo9oW6rfpIJiLLn7N2oC7OqsOi_6lPbAa9sEpGydfi-JC9Q=w1052-h592',
+      'https://play-lh.googleusercontent.com/akrJbZ13sHOiKijY62PbeBa9U4CPV4a2AHIrZVvpzO1ontVtlpF0v63i_UdQ9lkEcGHc4YKW3zrPmDedHMD0=w1052-h592',
+      'https://play-lh.googleusercontent.com/6ee00UIYsuLXdB3UpAQhrMR9J9MYWZJnmLTGmyAbGmuPZKDId9GmHpHWL7VvYLO17-8qsoHVsvG1TyCBVKPdrw=w1052-h592',
     ],
   },
   {
@@ -47,13 +54,22 @@ export const games: Game[] = [
     genre: 'Casual Puzzle',
     rating: 0,
     version: '2.1.0',
-    releaseDate: 'Coming Soon',
+    releaseDate: '2026',
     developer: 'Appmigo',
     features: ['Strategic Grid Gameplay', 'Multiple Game Modes', 'HD Visual Effects', 'Cloud Sync', 'Offline Play'],
-    imageUrl: '/images/game-tile-debt.svg',
-    playStoreUrl: '#',
-    packageName: 'com.appmigo.tiledebt',
-    status: 'upcoming',
+    imageUrl: 'https://play-lh.googleusercontent.com/96e0yslEov8SsCclVcgCgCTtFvNYjbAhMJ0I2IeLudsqUjqTP8LAf8w-QQVxCOBISqlK58J0a9z7MQ0ErCFxMN4=w480-h960',
+    featureGraphic: 'https://play-lh.googleusercontent.com/W1Jgve6UTZD9i5--MmceTNpBYgv_cxSxu_WffUcJGIdRdHM1YvuemsQMB9fo3zUbRWNwECcLezSpH_-qGcMQ-mk=w1052-h592',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.appmigo.tile_debt',
+    packageName: 'com.appmigo.tile_debt',
+    status: 'published',
+    screenshots: [
+      'https://play-lh.googleusercontent.com/W1Jgve6UTZD9i5--MmceTNpBYgv_cxSxu_WffUcJGIdRdHM1YvuemsQMB9fo3zUbRWNwECcLezSpH_-qGcMQ-mk=w1052-h592',
+      'https://play-lh.googleusercontent.com/ImtGV_RsAN4X1knPy1CS7bE9wIHUWV1Y-0dvmykiqE0W1zoROaEnbcXhUbTOUhkNRvcABqf5INmGB8_CHJfnkA=w1052-h592',
+      'https://play-lh.googleusercontent.com/nO-By0jxb67g-ajo44pa440jKvE-KeqRt0660eKw-7p-5J0KayRlRTuXLJXnLl5RcBw_76Z2D5pWwnGxy-AVEw=w1052-h592',
+      'https://play-lh.googleusercontent.com/1FSnqxrx8AoT1RMLa3gFCxE6xxGRKr0aTFXjeXuvoRRPN63F3SzpnGM3TrbaOtj8BmtwvObFGPYvspJeFRNbewI=w1052-h592',
+      'https://play-lh.googleusercontent.com/ezZjswEMLymaDk3HMQW7A6Fx9bNiw9oMjFgxXycqPEkHcDPxl64Iha0HYS9EYfHQ4kuWhwbgzU0cyIr2WRX_Sw=w1052-h592',
+      'https://play-lh.googleusercontent.com/StofCRnBVpPyVHdxv8lKJNExGLNb57gjsg37_rT_Czjn6uRlxQU9PXOepJUe4woSKNUXDoL6jcriiPlOscJQ=w1052-h592',
+    ],
   },
 ]
 

@@ -7,6 +7,8 @@ import { MobileNav, Fab } from "@/components/layout/mobile-nav";
 import { ScrollRestoration } from "@/components/scroll-restoration";
 import { CursorGlow } from "@/components/motion/cursor-glow";
 import { PageTransition } from "@/components/motion/page-transition";
+import { games } from "@/data/games";
+import { company } from "@/data/company";
 import "./globals.css";
 
 const sora = Sora({
@@ -30,6 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://appmigo.com"),
   title: {
     default: "Appmigo — Simple Mobile Experiences",
     template: "%s | Appmigo",
@@ -75,6 +78,53 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: company.name,
+      url: "https://appmigo.com",
+      logo: "https://appmigo.com/appmigo-icon.svg",
+      description: company.description,
+      founder: {
+        "@type": "Person",
+        name: company.developer,
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mumbai",
+        addressRegion: "Maharashtra",
+        addressCountry: "IN",
+      },
+    },
+    ...games.map((game) => ({
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      name: game.title,
+      operatingSystem: "ANDROID",
+      applicationCategory: "GameApplication",
+      description: game.description,
+      image: game.imageUrl,
+      url: `https://appmigo.com/games/${game.id}`,
+      downloadUrl: game.playStoreUrl,
+      softwareVersion: game.version,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      ...(game.rating > 0
+        ? {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: String(game.rating),
+              ratingCount: "100",
+            },
+          }
+        : {}),
+    })),
+  ];
+
   return (
     <html
       lang="en"
@@ -83,6 +133,10 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="light dark" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col antialiased" id="cursor-glow-root">
         <ThemeProvider

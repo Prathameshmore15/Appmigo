@@ -64,16 +64,11 @@ const tiles = [
 function ContactBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="hero-grid absolute inset-0 opacity-80" />
-      <div className="hero-atmosphere absolute inset-0" />
-      {/* planet glow */}
-      <div className="absolute -left-48 bottom-[-40px] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle_at_40%_40%,rgba(5,150,105,0.22),transparent_65%)] blur-2xl dark:bg-[radial-gradient(circle_at_40%_40%,rgba(52,211,153,0.16),transparent_65%)]" />
-      {/* floating glass tiles */}
       {tiles.map((t, i) => (
         <div
           key={i}
           className={cn(
-            'float-slow absolute items-center justify-center rounded-2xl border border-primary/25 bg-primary/[0.06] text-primary/60 shadow-[0_0_28px_rgba(5,150,105,0.12)] backdrop-blur-[2px] dark:border-primary/20 dark:bg-primary/[0.05] dark:shadow-[0_0_32px_rgba(52,211,153,0.1)]',
+            'clay-card float-slow absolute items-center justify-center !rounded-2xl text-primary/50',
             t.cls,
             t.hide
           )}

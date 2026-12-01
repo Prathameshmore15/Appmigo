@@ -50,7 +50,7 @@ export default function SupportPage() {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search help articles…"
             aria-label="Search help articles"
-            className="h-12 w-full rounded-xl border bg-card pl-12 pr-4 text-sm shadow-sm transition-all placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+            className="clay-card !rounded-2xl h-12 w-full pl-12 pr-4 text-sm transition-all placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </form>
       </motion.div>
@@ -60,9 +60,9 @@ export default function SupportPage() {
           <StaggerChild key={opt.title}>
             <Link
               href={opt.href}
-              className="group flex h-full flex-col rounded-xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="clay-card group flex h-full flex-col p-6 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
+              <span className="clay-pill mb-4 flex h-11 w-11 items-center justify-center bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
                 <opt.icon className="h-5 w-5" />
               </span>
               <span className="font-heading text-base font-semibold">{opt.title}</span>

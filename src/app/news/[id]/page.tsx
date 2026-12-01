@@ -33,9 +33,7 @@ export default function NewsArticlePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b">
-        <div className="hero-grid hero-fade-mask absolute inset-0" aria-hidden="true" />
-        <div className="hero-atmosphere absolute inset-0" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border/60">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
           <motion.div
             initial={{ opacity: 0, y: 24 }}

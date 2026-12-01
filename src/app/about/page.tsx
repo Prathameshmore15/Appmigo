@@ -27,9 +27,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b">
-        <div className="hero-grid hero-fade-mask absolute inset-0" aria-hidden="true" />
-        <div className="hero-atmosphere absolute inset-0" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border/60">
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -56,11 +54,11 @@ export default function AboutPage() {
           <ScrollReveal>
             <SectionHeading align="center" eyebrow="Our impact" title="By the numbers" />
           </ScrollReveal>
-          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border lg:grid-cols-4">
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4">
             {company.stats.map((stat) => {
               const v = statValues[stat.label] ?? { n: Number(stat.value) || 0 }
               return (
-                <div key={stat.label} className="bg-card p-8 text-center">
+                <div key={stat.label} className="clay-card p-6 text-center sm:p-8">
                   <div className="font-heading text-3xl font-bold tracking-tight text-primary">
                     <AnimatedCounter value={v.n} decimals={v.decimals ?? 0} suffix={v.suffix ?? ''} />
                   </div>
@@ -79,12 +77,13 @@ export default function AboutPage() {
             <SectionHeading align="center" eyebrow="What we stand for" title="Our core values" />
           </ScrollReveal>
           <StaggerReveal className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {company.values.map((value) => {
+            {company.values.map((value, idx) => {
               const Icon = iconMap[value.icon as keyof typeof iconMap]
+              const tints = ['clay-tint-cobalt', 'clay-tint-coral', 'clay-tint-mint', 'clay-tint-amber']
               return (
                 <StaggerChild key={value.title}>
-                  <div className="h-full rounded-xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg">
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <div className={`${tints[idx % tints.length]} h-full rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1`}>
+                    <div className="clay-pill mb-4 flex h-11 w-11 items-center justify-center bg-card text-primary">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-heading text-base font-semibold">{value.title}</h3>
@@ -112,7 +111,7 @@ export default function AboutPage() {
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-5">
             {company.offices.map((office) => (
               <ScrollReveal key={office.city} className="lg:col-span-3">
-                <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-[box-shadow,border-color] duration-300 hover:border-primary/25 hover:shadow-lg sm:flex-row">
+                <div className="clay-card flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-0.5 sm:flex-row">
                   <div className="relative flex min-h-52 items-center justify-center overflow-hidden bg-gradient-to-br from-primary/[0.12] via-card to-accent/[0.07] p-8 sm:w-60 sm:shrink-0">
                     <div aria-hidden="true" className="absolute h-44 w-44 rounded-full border border-primary/20" />
                     <div aria-hidden="true" className="absolute h-32 w-32 rounded-full border border-primary/25" />
@@ -154,7 +153,7 @@ export default function AboutPage() {
               </ScrollReveal>
             ))}
             <ScrollReveal delay={0.1} className="lg:col-span-2">
-              <div className="flex h-full flex-col justify-center gap-1 rounded-xl border bg-card p-6 transition-[box-shadow,border-color] duration-300 hover:border-primary/25 hover:shadow-lg sm:p-7">
+              <div className="clay-card flex h-full flex-col justify-center gap-1 p-6 transition-transform duration-300 hover:-translate-y-0.5 sm:p-7">
                 {[
                   { label: 'Founded', value: String(company.founded) },
                   { label: 'Studio', value: `Solo · ${company.developer}` },

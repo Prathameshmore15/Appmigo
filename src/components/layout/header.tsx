@@ -74,17 +74,12 @@ export function Header() {
 
   return (
     <>
-      <div className="sticky top-0 z-30 w-full px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="sticky top-0 z-30 w-full px-3 pt-3 sm:px-6 sm:pt-4">
         <motion.header
           animate={{ y: 0, opacity: 1 }}
-          initial={reduce ? false : { y: -12, opacity: 0 }}
-          transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-          className={cn(
-            'mx-auto w-full max-w-6xl rounded-2xl border transition-all duration-300',
-            scrolled
-              ? 'border-border/80 bg-background/85 shadow-lg backdrop-blur-xl dark:bg-[#0B0C10]/85'
-              : 'border-border/50 bg-background/60 backdrop-blur-xl dark:bg-[#0B0C10]/60'
-          )}
+          initial={reduce ? false : { y: -8, opacity: 0 }}
+          transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+          className="clay-card mx-auto w-full max-w-6xl !rounded-2xl"
         >
           <div className={cn(
             'mx-auto flex items-center justify-between px-4 transition-all duration-300 sm:px-5',
