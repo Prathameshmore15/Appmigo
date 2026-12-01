@@ -60,7 +60,7 @@ export const faqs: FAQ[] = [
   {
     id: 'report-player',
     question: 'How do I report inappropriate player behavior?',
-    answer: 'To report a player, use the in-game report feature found in player profiles or chat windows. You can also email us at support@appmigo.com with screenshots and details. We take all reports seriously and review them within 48 hours.',
+    answer: 'To report a player, use the in-game report feature found in player profiles or chat windows. You can also email us at support.appmigo@gmail.com with screenshots and details. We take all reports seriously and review them within 48 hours.',
     category: 'General',
   },
   {

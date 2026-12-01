@@ -151,7 +151,7 @@ export default function ContactPage() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('support@appmigo.com')
+      await navigator.clipboard.writeText('support.appmigo@gmail.com')
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -290,7 +290,7 @@ export default function ContactPage() {
                       <Mail className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
                       <div className="min-w-0 flex-1">
                         <p className="font-medium">Email</p>
-                        <p className="truncate text-muted-foreground">support@appmigo.com</p>
+                        <p className="truncate text-muted-foreground">support.appmigo@gmail.com</p>
                       </div>
                       <button
                         type="button"

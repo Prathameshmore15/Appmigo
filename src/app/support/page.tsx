@@ -76,7 +76,7 @@ export default function SupportPage() {
       </StaggerReveal>
 
       <p className="mt-10 text-center font-mono text-xs text-muted-foreground">
-        Prefer email? <a href="mailto:support@appmigo.com" className="text-primary hover:underline">support@appmigo.com</a>
+        Prefer email? <a href="mailto:support.appmigo@gmail.com" className="text-primary hover:underline">support.appmigo@gmail.com</a>
       </p>
     </div>
   )

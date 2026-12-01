@@ -142,8 +142,8 @@ export default function AboutPage() {
                         <Mail className="h-4 w-4 shrink-0 text-muted-foreground" />
                         <dt className="sr-only">Email</dt>
                         <dd>
-                          <a href="mailto:support@appmigo.com" className="link-underline text-foreground transition-colors hover:text-primary">
-                            support@appmigo.com
+                          <a href="mailto:support.appmigo@gmail.com" className="link-underline text-foreground transition-colors hover:text-primary">
+                            support.appmigo@gmail.com
                           </a>
                         </dd>
                       </div>
