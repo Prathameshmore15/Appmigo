@@ -2,14 +2,13 @@
 
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
-import { MessageCircleMore, HelpCircle, BugPlay, Mail, Clock, Newspaper, ArrowRight, Search } from 'lucide-react'
+import { HelpCircle, BugPlay, Mail, Clock, Newspaper, ArrowRight, Search } from 'lucide-react'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { StaggerReveal, StaggerChild } from '@/components/motion/scroll-reveal'
 
 const supportOptions = [
-  { icon: MessageCircleMore, title: 'AI Support', description: 'Instant answers 24/7 with our assistant.', href: '/support/ai', cta: 'Chat now' },
   { icon: HelpCircle, title: 'FAQ', description: 'Answers to common questions.', href: '/faq', cta: 'Browse FAQ' },
   { icon: BugPlay, title: 'Report a Bug', description: 'Detailed reports with device info.', href: '/support/bug-report', cta: 'Submit report' },
   { icon: Mail, title: 'Contact Us', description: 'We respond within 24 hours.', href: '/contact', cta: 'Contact form' },

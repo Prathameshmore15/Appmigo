@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Menu, Search, ChevronDown, MessageCircle, Bug, HelpCircle, FileText, Shield, Trash2, X } from 'lucide-react'
+import { Menu, Search, ChevronDown, Bug, HelpCircle, FileText, Shield, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { SearchOverlay } from '@/components/search-overlay'
@@ -20,7 +20,6 @@ const navItems = [
     label: 'Support',
     href: '/support',
     children: [
-      { label: 'AI Chat', href: '/support/ai', icon: MessageCircle },
       { label: 'Bug Report', href: '/support/bug-report', icon: Bug },
       { label: 'FAQ', href: '/faq', icon: HelpCircle },
     ],
@@ -86,13 +85,13 @@ export function Header() {
             scrolled ? 'h-14' : 'h-16'
           )}>
             <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="Appmigo home">
-              <img src="/appmigo-icon.svg" alt="Appmigo" className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" />
+              <img src="/appmigo-icon.svg" alt="Appmigo" className="h-9 w-9 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3" />
               <span className="hidden sm:block">
                 <FlipFadeText
-                  words={["APPMIGO", "APPMIGO", "APPMIGO", "APPMIGO"]}
+                  words={["Appmigo", "Appmigo", "Appmigo", "Appmigo"]}
                   interval={4000}
                   className="min-h-0"
-                  textClassName="!text-[15px] !font-heading !font-bold !tracking-[0.08em] !text-foreground"
+                  textClassName="!text-[17px] !font-heading !font-bold !normal-case !gap-0 !tracking-tight !text-foreground"
                   letterDuration={0.35}
                   staggerDelay={0.05}
                   exitStaggerDelay={0.02}
@@ -117,19 +116,21 @@ export function Header() {
                         aria-expanded={item.children ? openDropdown === item.label : undefined}
                         onFocus={() => item.children && setOpenDropdown(item.label)}
                         className={cn(
-                          'relative inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors hover:bg-muted dark:hover:bg-white/[0.06]',
-                          active || pathname === item.href ? 'text-primary' : 'text-foreground/80'
+                          'relative isolate inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-[13.5px] font-medium transition-colors',
+                          active || pathname === item.href ? 'text-primary' : 'text-foreground/80 hover:bg-muted/70'
                         )}
                       >
-                        {item.label}
-                        {item.children && <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-200', openDropdown === item.label && 'rotate-180')} />}
                         {(active || pathname === item.href) && (
                           <motion.span
                             layoutId="nav-active"
-                            className="absolute inset-x-3 -bottom-px h-px bg-primary"
-                            transition={{ duration: 0.25 }}
+                            className="absolute inset-0 z-0 rounded-xl bg-primary/10"
+                            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                           />
                         )}
+                        <span className="relative z-10 inline-flex items-center gap-1">
+                          {item.label}
+                          {item.children && <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-200', openDropdown === item.label && 'rotate-180')} />}
+                        </span>
                       </Link>
                     ) : (
                       <button
@@ -149,7 +150,7 @@ export function Header() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: -6, scale: 0.98 }}
                           transition={{ duration: 0.16, ease: 'easeOut' }}
-                          className="absolute top-full left-0 z-20 mt-2 w-60 rounded-xl border bg-card/95 py-2 shadow-xl backdrop-blur-xl dark:border-white/[0.06] dark:bg-[#14161C]/95"
+                          className="clay-card !rounded-2xl absolute top-full left-0 z-20 mt-2 w-60 py-2"
                           role="menu"
                         >
                           {item.children.map((child, idx) => (

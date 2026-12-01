@@ -9,9 +9,17 @@ type Variant = 'fade-up' | 'fade-in' | 'scale' | 'slide' | 'clip'
 const offsets: Record<Variant, Record<string, number | string>> = {
   'fade-up': { y: 20 },
   'fade-in': {},
-  scale: { scale: 0.96 },
-  slide: { x: -16 },
-  clip: { y: 12 },
+  scale: { scale: 0.95 },
+  slide: { x: -20 },
+  clip: { y: 16, clipPath: 'inset(0 0 100% 0)' },
+}
+
+const settled: Record<string, number | string> = {
+  opacity: 1,
+  x: 0,
+  y: 0,
+  scale: 1,
+  clipPath: 'inset(0 0 0% 0)',
 }
 
 export function ScrollReveal({
@@ -38,9 +46,9 @@ export function ScrollReveal({
     <MotionTag
       className={className}
       initial={{ opacity: 0, ...offsets[variant] }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      whileInView={settled}
       viewport={{ once: true, margin: '-64px' }}
-      transition={{ duration: duration.medium, delay, ease: [...ease.smooth] }}
+      transition={{ duration: duration.medium, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </MotionTag>

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, MessageCircleMore, X } from 'lucide-react'
+import { Search, Mail, X } from 'lucide-react'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -125,18 +125,18 @@ function FAQContent() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-16 text-center p-8 sm:p-10 rounded-2xl border bg-gradient-to-br from-primary/5 via-card to-accent/5">
-        <div className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-primary/10 text-primary mb-4">
-          <MessageCircleMore className="h-6 w-6" />
+      <div className="clay-card mt-16 p-8 text-center sm:p-10">
+        <div className="clay-pill mb-4 inline-flex h-12 w-12 items-center justify-center bg-primary/10 text-primary">
+          <Mail className="h-6 w-6" />
         </div>
         <h2 className="font-heading text-xl font-semibold">
           Still need help?
         </h2>
         <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto">Our support team is ready to assist you.</p>
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link href="/support/ai">
+          <Link href="/contact">
             <Button className="cursor-pointer gap-2">
-              <MessageCircleMore className="h-4 w-4" /> AI Chat
+              <Mail className="h-4 w-4" /> Contact Us
             </Button>
           </Link>
           <Link href="/support">

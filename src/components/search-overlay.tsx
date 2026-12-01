@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Search, X, Gamepad2, HelpCircle, Compass, LifeBuoy, MessageCircle, Bug, Mail, Newspaper } from 'lucide-react'
+import { Search, X, Gamepad2, HelpCircle, Compass, LifeBuoy, Bug, Mail, Newspaper } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import { games } from '@/data/games'
@@ -27,7 +27,6 @@ const NAV_ITEMS: Item[] = [
   { id: 'nav-about', label: 'About Appmigo', href: '/about', icon: Compass, group: 'Navigation' },
   { id: 'nav-news', label: 'News & updates', href: '/news', icon: Newspaper, group: 'Navigation' },
   { id: 'nav-support', label: 'Support center', href: '/support', icon: LifeBuoy, group: 'Navigation' },
-  { id: 'nav-ai', label: 'AI support chat', hint: '24/7 instant answers', href: '/support/ai', icon: MessageCircle, group: 'Support' },
   { id: 'nav-bug', label: 'Submit a bug report', href: '/support/bug-report', icon: Bug, group: 'Support' },
   { id: 'nav-contact', label: 'Contact us', hint: 'responds in 24h', href: '/contact', icon: Mail, group: 'Support' },
   { id: 'nav-faq', label: 'Browse FAQ', href: '/faq', icon: HelpCircle, group: 'Support' },

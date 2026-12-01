@@ -1,26 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 245" fill="none">
   <defs>
-    <clipPath id="box-clip">
-      <rect x="120" y="10" width="160" height="160" rx="40" />
-    </clipPath>
+    <linearGradient id="l-tile" x1="130" y1="14" x2="270" y2="166" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B63FF" />
+      <stop offset="55%" stop-color="#2E47FF" />
+      <stop offset="100%" stop-color="#1B2CC9" />
+    </linearGradient>
+    <linearGradient id="l-coral" x1="176" y1="92" x2="224" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF835E" />
+      <stop offset="100%" stop-color="#FF4A26" />
+    </linearGradient>
   </defs>
 
-  <!-- Rounded square -->
-  <rect x="120" y="10" width="160" height="160" rx="40" fill="white" stroke="#059669" stroke-width="1.5" />
+  <rect x="122" y="16" width="156" height="156" rx="44" fill="#131D7A" fill-opacity="0.2" />
+  <rect x="120" y="10" width="160" height="160" rx="44" fill="url(#l-tile)" />
+  <rect x="124" y="14" width="152" height="152" rx="40" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4" />
 
-  <!-- A monogram -->
-  <g clip-path="url(#box-clip)">
-    <!-- Left stroke -->
-    <polygon points="194,35 140,150 165,150 200,45" fill="#059669" />
-    <!-- Right stroke -->
-    <polygon points="206,35 235,150 260,150 200,45" fill="#059669" />
-    <!-- Crossbar (gold) -->
-    <rect x="155" y="87" width="90" height="12" rx="4" fill="#B8860B" />
-    <!-- Play triangle -->
-    <polygon points="194,52 194,68 207,60" fill="#B8860B" />
-  </g>
+  <path
+    d="M164 131L190.8 54C194 44.8 206 44.8 209.2 54L236 131"
+    stroke="#FAF8F5"
+    stroke-width="21"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="176" y="92" width="48" height="20" rx="10" fill="url(#l-coral)" />
+  <rect x="181" y="95" width="38" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.45" />
 
-  <!-- Wordmark -->
-  <text x="200" y="210" text-anchor="middle" font-family="'Inter', 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#1A1A1A" letter-spacing="-0.5">appmigo</text>
-  <text x="200" y="230" text-anchor="middle" font-family="'Inter', 'Segoe UI', sans-serif" font-size="12" fill="#787872" letter-spacing="1.5">GAME STUDIO</text>
+  <text x="200" y="212" text-anchor="middle" font-family="'Sora', 'Inter', 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#1B1926" letter-spacing="-0.6">Appmigo</text>
+  <text x="200" y="232" text-anchor="middle" font-family="'JetBrains Mono', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#544F63" letter-spacing="2">GAME STUDIO</text>
 </svg>

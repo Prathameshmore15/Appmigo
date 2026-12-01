@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Metadata } from 'next'
-import { Star, BugPlay, HelpCircle, MessageCircleMore, ArrowLeft, ExternalLink } from 'lucide-react'
+import { Star, BugPlay, HelpCircle, Mail, ArrowLeft, ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
@@ -246,9 +246,9 @@ export default async function GameDetailPage({ params }: PageProps) {
                         <HelpCircle className="h-4 w-4" /> View FAQ
                       </Button>
                     </Link>
-                    <Link href="/support/ai" className="block">
+                    <Link href="/contact" className="block">
                       <Button variant="secondary" className="w-full cursor-pointer justify-start">
-                        <MessageCircleMore className="h-4 w-4" /> Get AI Help
+                        <Mail className="h-4 w-4" /> Contact Support
                       </Button>
                     </Link>
                   </>

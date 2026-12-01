@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter, usePathname } from 'next/navigation'
-import { Home, Gamepad2, HelpCircle, MessageCircle, MoreHorizontal, MessageCircleMore } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { Home, Gamepad2, HelpCircle, MessageCircle, MoreHorizontal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const bottomNavItems = [
@@ -73,26 +73,5 @@ export function MobileNav() {
         })}
       </div>
     </nav>
-  )
-}
-
-export function Fab() {
-  const router = useRouter()
-  
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    router.push('/support/ai')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  return (
-    <Link
-      href="/support/ai"
-      onClick={handleClick}
-      className="fixed bottom-20 right-4 z-20 lg:bottom-8 lg:right-8 h-14 w-14 rounded-full bg-primary text-on-primary shadow-lg hover:bg-primary-hover transition-all duration-300 flex items-center justify-center hover:scale-110 active:scale-95 shadow-[0_4px_20px_rgba(5,150,105,0.3)] dark:shadow-[0_4px_20px_rgba(52,211,153,0.25)]"
-      aria-label="AI Chat Support"
-    >
-      <MessageCircleMore className="h-6 w-6" />
-    </Link>
   )
 }

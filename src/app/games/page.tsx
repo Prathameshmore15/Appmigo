@@ -1,10 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { GameShowcaseCard } from '@/components/game/game-showcase-card'
-import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/ui/section-heading'
-import { GeometricBackdrop } from '@/components/motion/geometric-backdrop'
 import { StaggerReveal, StaggerChild, ScrollReveal } from '@/components/motion/scroll-reveal'
 import { games } from '@/data/games'
 import { ArrowUpDown } from 'lucide-react'
@@ -20,9 +19,8 @@ export default function GamesPage() {
 
   return (
     <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <GeometricBackdrop />
       <div className="relative">
-      <ScrollReveal>
+      <ScrollReveal variant="clip">
         <SectionHeading
           eyebrow="Catalog"
           title="Our games"
@@ -30,26 +28,40 @@ export default function GamesPage() {
         />
       </ScrollReveal>
 
-      <div className="mt-8 flex items-center gap-2">
-        <Button
-          variant={sort === 'popular' ? 'primary' : 'secondary'}
-          size="sm"
-          onClick={() => setSort('popular')}
-          aria-pressed={sort === 'popular'}
-          className="cursor-pointer transition-all duration-200 hover:scale-[1.03]"
-        >
-          <ArrowUpDown className="h-4 w-4" />
-          Popular
-        </Button>
-        <Button
-          variant={sort === 'alpha' ? 'primary' : 'secondary'}
-          size="sm"
-          onClick={() => setSort('alpha')}
-          aria-pressed={sort === 'alpha'}
-          className="cursor-pointer transition-all duration-200 hover:scale-[1.03]"
-        >
-          A-Z
-        </Button>
+      <div className="clay-pill relative z-0 mt-8 inline-flex items-center gap-1 bg-card p-1.5">
+        {(
+          [
+            { id: 'popular', label: 'Popular', icon: true },
+            { id: 'alpha', label: 'A-Z', icon: false },
+          ] as const
+        ).map((tab) => {
+          const active = sort === tab.id
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSort(tab.id)}
+              aria-pressed={active}
+              className={
+                active
+                  ? 'relative isolate inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-on-primary transition-colors'
+                  : 'relative isolate inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground'
+              }
+            >
+              {active && (
+                <motion.span
+                  layoutId="games-sort-pill"
+                  className="clay-btn-primary absolute inset-0 z-0 rounded-full bg-primary"
+                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-1.5">
+                {tab.icon && <ArrowUpDown className="h-3.5 w-3.5" />}
+                {tab.label}
+              </span>
+            </button>
+          )
+        })}
       </div>
 
       {games.length === 0 ? (

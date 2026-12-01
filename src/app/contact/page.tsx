@@ -8,7 +8,7 @@ import { z } from 'zod'
 import {
   CheckCircle, Mail, Clock, MessageCircle, HelpCircle, Bug, Trash2,
   ArrowRight, User, PenLine, Lock, Copy, Check, Zap, MapPin,
-  CalendarDays, BookOpen, Play, Puzzle, Ghost, Spade,
+  CalendarDays, BookOpen, Play, Puzzle, Ghost, Spade, Newspaper,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -43,7 +43,7 @@ const fieldIcon = 'h-[18px] w-[18px]'
 
 const helpLinks = [
   { href: '/faq', icon: HelpCircle, iconClass: 'bg-primary/10 text-primary', title: 'Check FAQ', text: 'Quick answers to common questions' },
-  { href: '/support/ai', icon: MessageCircle, iconClass: 'bg-accent/10 text-accent', title: 'AI Chat', text: '24/7 instant help' },
+  { href: '/release-notes', icon: Newspaper, iconClass: 'bg-accent/10 text-accent', title: 'Release Notes', text: 'Latest updates and patch notes' },
   { href: '/support/bug-report', icon: Bug, iconClass: 'bg-destructive/10 text-destructive', title: 'Bug Report', text: 'Report issues or submit a problem' },
   { href: '/account-deletion', icon: Trash2, iconClass: 'bg-warning/10 text-warning', title: 'Account Deletion', text: 'Request data removal' },
 ]
@@ -308,11 +308,11 @@ export default function ContactPage() {
                         <p className="text-muted-foreground">Usually within 24 hours</p>
                       </div>
                     </div>
-                    <Link href="/support/ai" className="group flex items-start gap-3 rounded-lg transition-colors">
-                      <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                    <Link href="/faq" className="group flex items-start gap-3 rounded-lg transition-colors">
+                      <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                       <div className="flex-1">
-                        <p className="font-medium transition-colors group-hover:text-primary">AI Support</p>
-                        <p className="text-muted-foreground">24/7 instant answers</p>
+                        <p className="font-medium transition-colors group-hover:text-primary">Browse FAQ</p>
+                        <p className="text-muted-foreground">Instant answers to common questions</p>
                       </div>
                       <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                     </Link>

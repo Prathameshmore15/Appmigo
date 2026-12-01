@@ -13,7 +13,6 @@ const navigationLinks = [
 
 const supportLinks = [
   { label: 'Support Center', href: '/support' },
-  { label: 'AI Chat', href: '/support/ai' },
   { label: 'Bug Report', href: '/support/bug-report' },
   { label: 'FAQ', href: '/faq' },
 ]
@@ -37,7 +36,7 @@ export function Footer() {
               </span>
               <span>
                 <span className="block font-heading text-2xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                  appmigo
+                  Appmigo
                 </span>
                 <span className="block text-sm text-muted-foreground">
                   {company.tagline}

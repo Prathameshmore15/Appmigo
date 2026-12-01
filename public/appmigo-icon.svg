@@ -1,25 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <defs>
-    <clipPath id="ic-clip">
-      <rect x="6" y="6" width="108" height="108" rx="28" />
-    </clipPath>
+    <linearGradient id="am-tile" x1="18" y1="10" x2="102" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B63FF" />
+      <stop offset="55%" stop-color="#2E47FF" />
+      <stop offset="100%" stop-color="#1B2CC9" />
+    </linearGradient>
+    <linearGradient id="am-rim" x1="60" y1="6" x2="60" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0D167A" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="am-coral" x1="44" y1="61" x2="76" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF835E" />
+      <stop offset="100%" stop-color="#FF4A26" />
+    </linearGradient>
+    <filter id="am-soft-drop" x="18" y="20" width="84" height="88" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0E1773" flood-opacity="0.35" />
+    </filter>
   </defs>
-  
-  <!-- Shadow -->
-  <rect x="10" y="12" width="108" height="108" rx="28" fill="rgba(0,0,0,0.06)" />
-  
-  <!-- Rounded square -->
-  <rect x="6" y="6" width="108" height="108" rx="28" fill="white" stroke="#059669" stroke-width="2" />
-  
-  <!-- A monogram -->
-  <g clip-path="url(#ic-clip)">
-    <!-- Left stroke -->
-    <polygon points="56,22 24,95 42,95 60,30" fill="#059669" />
-    <!-- Right stroke -->
-    <polygon points="64,22 78,95 96,95 60,30" fill="#059669" />
-    <!-- Crossbar (gold) -->
-    <rect x="36" y="60" width="48" height="10" rx="3" fill="#B8860B" />
-    <!-- Play triangle -->
-    <polygon points="56,30 56,46 69,38" fill="#B8860B" />
+
+  <!-- Outer ambient shadow -->
+  <rect x="8" y="12" width="104" height="104" rx="31" fill="#131D7A" fill-opacity="0.22" />
+
+  <!-- Clay squircle base -->
+  <rect x="6" y="6" width="108" height="108" rx="31" fill="url(#am-tile)" />
+
+  <!-- Sculpted clay edge highlight & bevel -->
+  <rect x="8.5" y="8.5" width="103" height="103" rx="28.5" stroke="url(#am-rim)" stroke-width="4" />
+
+  <!-- Sculpted continuous capital A arch -->
+  <g filter="url(#am-soft-drop)">
+    <path
+      d="M35 88L53.5 34.5C55.8 27.8 64.2 27.8 66.5 34.5L85 88"
+      stroke="#FAF8F5"
+      stroke-width="15"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Tactile coral game-tile crossbar pill -->
+    <rect x="44" y="61" width="32" height="14" rx="7" fill="url(#am-coral)" />
+    <rect x="47" y="63" width="26" height="3.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.45" />
   </g>
 </svg>
