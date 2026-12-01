@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { games } from '@/data/games'
 
-const BASE_URL = 'https://appmigo.com'
+const BASE_URL = 'https://appmigo.vercel.app'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

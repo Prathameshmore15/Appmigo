@@ -12,6 +12,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    id: 'r5',
+    version: '2.1.0',
+    date: 'November 2026',
+    gameId: 'tile-debt',
+    gameTitle: 'Tile Debt',
+    changes: [
+      { type: 'new', description: 'Published on Google Play Store (com.appmigo.tile_debt)' },
+      { type: 'new', description: 'Competitive timed modes & Interest-Free Relaxed Mode' },
+      { type: 'improved', description: 'HD neon particle effects and cloud score sync' },
+    ],
+  },
+  {
     id: 'r1',
     version: '1.0.7',
     date: 'July 15, 2026',

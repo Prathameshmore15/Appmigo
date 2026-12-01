@@ -25,10 +25,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const game = getGameBySlug(slug)
   if (!game) return { title: 'Game Not Found' }
+  const description = `${game.description} Available on Google Play (${game.packageName}).`
   return {
-    title: game.title,
-    description: game.description,
-    openGraph: { title: game.title, description: game.description },
+    title: `${game.title} — Android ${game.genre} on Google Play`,
+    description,
+    keywords: [game.title, `${game.title} Play Store`, `${game.title} Android`, game.packageName, 'Appmigo'],
+    openGraph: {
+      title: `${game.title} — ${game.tagline}`,
+      description,
+      images: game.featureGraphic ? [game.featureGraphic] : [game.imageUrl],
+    },
   }
 }
 

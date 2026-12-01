@@ -77,9 +77,23 @@ export default function Home() {
                   initial={reduce ? false : { opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.14, ease: heroEase }}
-                  className="block text-primary"
+                  className="relative inline-block text-primary"
                 >
                   Experiences.
+                  <svg
+                    className="absolute -bottom-1.5 left-0 w-full sm:-bottom-2"
+                    viewBox="0 0 220 12"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8 Q 55 0 110 6 T 218 4"
+                      stroke="var(--color-accent)"
+                      strokeWidth="3.5"
+                      fill="none"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </motion.span>
               </h1>
 
@@ -188,7 +202,15 @@ export default function Home() {
                     <span className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
                       {stat.label}
                     </span>
-                    <span className="font-heading text-2xl font-bold tracking-tight text-foreground">
+                    <span className="inline-flex items-center gap-2 font-heading text-2xl font-bold tracking-tight text-foreground">
+                      {stat.label === 'Games Published' && (
+                        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-label="Google Play" role="img">
+                          <path d="M3.6 2.3 C3.2 2.6 3 3.1 3 3.7 V20.3 C3 20.9 3.2 21.4 3.6 21.7 L13.1 12 Z" fill="#00b3ff" />
+                          <path d="M16.4 8.4 13.1 12 16.4 15.6 20.6 13.2 C21.3 12.8 21.3 11.2 20.6 10.8 Z" fill="#ffce3a" />
+                          <path d="M3.6 21.7 C3.9 21.9 4.3 21.9 4.7 21.7 L16.4 15.6 13.1 12 Z" fill="#00d96b" />
+                          <path d="M3.6 2.3 C3.9 2.1 4.3 2.1 4.7 2.3 L16.4 8.4 13.1 12 Z" fill="#ff3a44" />
+                        </svg>
+                      )}
                       <AnimatedCounter value={v.n} decimals={v.decimals ?? 0} suffix={v.suffix ?? ''} />
                     </span>
                   </motion.div>
@@ -198,6 +220,24 @@ export default function Home() {
           </StaggerReveal>
         </div>
       </section>
+
+      {/* ── Studio Ticker Strip ── */}
+      <div className="overflow-hidden border-t border-border/60 bg-muted/50 py-4">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap font-heading text-base font-bold tracking-tight text-muted-foreground/75 sm:gap-14 sm:text-lg">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-10 sm:gap-14" aria-hidden={dup === 1}>
+              <span>Offline-First Android Games</span>
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              <span>Zero Bloat · Player-First</span>
+              <span className="h-2 w-2 rounded-full bg-accent" />
+              <span>Built Solo in Mumbai</span>
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              <span>2 Titles Live on Google Play</span>
+              <span className="h-2 w-2 rounded-full bg-accent" />
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── 2. Balanced 2-Column Games Showcase ── */}
       <section className="border-y border-border/60 bg-muted/40 py-20 sm:py-24">
@@ -262,6 +302,20 @@ export default function Home() {
               title="One developer, serious craftsmanship"
               description="Founded in 2026 in Mumbai. Small scope, high polish — every release earns its place."
             />
+            <div className="clay-card mt-7 p-6">
+              <p className="font-heading text-base font-semibold leading-relaxed text-foreground">
+                &ldquo;Games shouldn&apos;t feel like ad traps. Every Appmigo title is crafted to be fast, offline-ready, and genuinely fun to replay.&rdquo;
+              </p>
+              <div className="mt-5 flex items-center gap-3.5 border-t border-border/60 pt-4">
+                <span className="clay-pill flex h-11 w-11 shrink-0 items-center justify-center bg-primary font-heading text-sm font-bold text-on-primary">
+                  PM
+                </span>
+                <div>
+                  <p className="font-heading text-sm font-bold text-foreground">{company.developer}</p>
+                  <p className="text-xs text-muted-foreground">Founder · {company.name} · Mumbai</p>
+                </div>
+              </div>
+            </div>
             <Link href="/about" className="link-underline mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">
               More about Appmigo <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -353,6 +407,40 @@ export default function Home() {
               </StaggerChild>
             ))}
           </StaggerReveal>
+
+          {/* Closing Founder Contact Panel */}
+          <ScrollReveal variant="fade-up" delay={0.1}>
+            <div className="clay-card mx-auto mt-16 max-w-5xl p-8 sm:p-12">
+              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+                <div className="max-w-xl">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                    Let&apos;s talk
+                  </p>
+                  <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Got feedback or a game idea?{' '}
+                    <span className="text-primary">Drop me a note.</span>
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                    Game feedback, bug reports, or collaborations—I read every email and reply personally within 24 hours.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a href="mailto:support.appmigo@gmail.com">
+                    <Button size="lg" className="cursor-pointer gap-2">
+                      <Mail className="h-4 w-4" />
+                      support.appmigo@gmail.com
+                    </Button>
+                  </a>
+                  <Link href="/contact">
+                    <Button variant="secondary" size="lg" className="cursor-pointer gap-2">
+                      Contact form
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

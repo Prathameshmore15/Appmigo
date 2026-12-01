@@ -32,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://appmigo.com"),
+  metadataBase: new URL("https://appmigo.vercel.app"),
   title: {
     default: "Appmigo — Simple Mobile Experiences",
     template: "%s | Appmigo",
@@ -83,8 +83,12 @@ export default function RootLayout({
       "@context": "https://schema.org",
       "@type": "Organization",
       name: company.name,
-      url: "https://appmigo.com",
-      logo: "https://appmigo.com/appmigo-icon.svg",
+      url: "https://appmigo.vercel.app",
+      logo: "https://appmigo.vercel.app/appmigo-icon.svg",
+      email: "support.appmigo@gmail.com",
+      sameAs: [
+        "https://play.google.com/store/apps/developer?id=Appmigo",
+      ],
       description: company.description,
       founder: {
         "@type": "Person",
@@ -105,8 +109,10 @@ export default function RootLayout({
       applicationCategory: "GameApplication",
       description: game.description,
       image: game.imageUrl,
-      url: `https://appmigo.com/games/${game.id}`,
+      url: `https://appmigo.vercel.app/games/${game.id}`,
       downloadUrl: game.playStoreUrl,
+      installUrl: game.playStoreUrl,
+      sameAs: game.playStoreUrl,
       softwareVersion: game.version,
       offers: {
         "@type": "Offer",

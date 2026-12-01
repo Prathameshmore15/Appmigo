@@ -429,13 +429,25 @@ select option {
   animation: float-slow 7s ease-in-out infinite;
 }
 
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .float-slow,
   .diamond-pulse,
   .stagger-word,
   .animate-pulse,
-  .animate-bounce {
+  .animate-bounce,
+  .animate-marquee {
     animation: none;
   }
   .stagger-word { opacity: 1; }
