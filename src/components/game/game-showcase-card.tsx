@@ -119,14 +119,29 @@ export function GameShowcaseCard({ game, index = 0 }: { game: Game; index?: numb
 
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{game.description}</p>
 
-            <ul className="mb-6 mt-5 space-y-2.5">
+            {game.roles && game.roles.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {game.roles.map((role) => (
+                  <span
+                    key={role}
+                    className="clay-pill bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="mb-6 mt-4 flex flex-wrap gap-2">
               {game.features.slice(0, 5).map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
+                <span
+                  key={f}
+                  className="rounded-xl bg-muted/70 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                >
                   {f}
-                </li>
+                </span>
               ))}
-            </ul>
+            </div>
 
             <div className="mt-auto flex items-center justify-between gap-4 border-t border-border/60 pt-5">
               <div>

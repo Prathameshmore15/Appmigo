@@ -145,6 +145,44 @@ export default async function GameDetailPage({ params }: PageProps) {
               </ScrollReveal>
             )}
 
+            {(game.roles || game.coreLoop || game.designNotes) && (
+              <ScrollReveal>
+                <div className="clay-card space-y-5 p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="font-heading text-xl font-semibold">Case Study &amp; Mechanics</h2>
+                    {game.roles && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {game.roles.map((role) => (
+                          <span
+                            key={role}
+                            className="clay-pill bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary"
+                          >
+                            {role}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {game.coreLoop && (
+                    <div>
+                      <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+                        Core Gameplay Loop
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{game.coreLoop}</p>
+                    </div>
+                  )}
+                  {game.designNotes && (
+                    <div>
+                      <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                        Design &amp; Engineering Notes
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{game.designNotes}</p>
+                    </div>
+                  )}
+                </div>
+              </ScrollReveal>
+            )}
+
             <ScrollReveal>
               <SectionHeading eyebrow="Gameplay" title="About this game" />
               <p className="mt-4 whitespace-pre-line leading-relaxed text-muted-foreground">{game.longDescription}</p>

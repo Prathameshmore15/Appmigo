@@ -8,12 +8,10 @@ import { ScrollReveal, StaggerReveal, StaggerChild } from '@/components/motion/s
 import { AnimatedCounter } from '@/components/motion/animated-counter'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { StudioJourney } from '@/components/timeline'
-import { games, getGameBySlug } from '@/data/games'
+import { games } from '@/data/games'
 import { company } from '@/data/company'
 import { newsArticles } from '@/data/news'
 import { formatDate } from '@/lib/utils'
-
-const featured = getGameBySlug('speed-memory') ?? games[0]
 
 const statValues: Record<string, { n: number; decimals?: number; suffix?: string }> = {
   Downloads: { n: 100, suffix: '+' },
@@ -53,7 +51,7 @@ export default function Home() {
             <div className="lg:col-span-6">
               <div className="clay-pill inline-flex items-center gap-2 bg-card px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                 <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-                Indie Android Studio · Mumbai
+                {company.developer} · Indie Android Studio
               </div>
               <h1 className="mt-6 font-heading text-[2.75rem] font-extrabold leading-[1.03] tracking-tight sm:text-6xl lg:text-[4.25rem]">
                 <span className="block text-foreground">Simple Mobile</span>
@@ -64,7 +62,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href={featured.playStoreUrl}
+                  href="https://play.google.com/store/apps/developer?id=Appmigo"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

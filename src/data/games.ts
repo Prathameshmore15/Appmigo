@@ -16,6 +16,9 @@ export interface Game {
   packageName: string
   status?: 'published' | 'upcoming'
   screenshots?: string[]
+  roles?: string[]
+  coreLoop?: string
+  designNotes?: string
 }
 
 export const games: Game[] = [
@@ -36,6 +39,9 @@ export const games: Game[] = [
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.appmigo.speedmemorychallenge',
     packageName: 'com.appmigo.speedmemorychallenge',
     status: 'published',
+    roles: ['Solo Developer', 'Game Design', 'Android UI/UX'],
+    coreLoop: 'Watch the grid sequence flash, then tap icons in exact order before the timer runs out to build combo multipliers.',
+    designNotes: 'Designed around zero-latency tap feedback, auto-synced dark/light themes, haptic cues, and 100% offline play.',
     screenshots: [
       'https://play-lh.googleusercontent.com/r7oQYMaTO7OGhgCUymIa5zFsH-Ib0jkF_9TVvGugQsRE3ePfEqeLl_mj3aUzOAA7aDOXrC8bc-kLrPWHFgsJZQ=w1052-h592',
       'https://play-lh.googleusercontent.com/FxNfDswYQNFU3SKJIIxl_hDQmsinhnB7UNlL8rYgZozG8-_2eaA_dkrO7KJ0hib2-YIzX8zczsIBFtk_oyPuW9c=w1052-h592',
@@ -62,6 +68,9 @@ export const games: Game[] = [
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.appmigo.tile_debt',
     packageName: 'com.appmigo.tile_debt',
     status: 'published',
+    roles: ['Solo Developer', 'Systems Design', 'Audio & VFX'],
+    coreLoop: 'Clear matching rows and strategic tile combinations to pay down escalating financial liabilities before the grid locks.',
+    designNotes: 'Balances pressure in competitive timed runs with an Interest-Free Relaxed Mode, paired with neon particle VFX and local-first cloud sync.',
     screenshots: [
       'https://play-lh.googleusercontent.com/W1Jgve6UTZD9i5--MmceTNpBYgv_cxSxu_WffUcJGIdRdHM1YvuemsQMB9fo3zUbRWNwECcLezSpH_-qGcMQ-mk=w1052-h592',
       'https://play-lh.googleusercontent.com/ImtGV_RsAN4X1knPy1CS7bE9wIHUWV1Y-0dvmykiqE0W1zoROaEnbcXhUbTOUhkNRvcABqf5INmGB8_CHJfnkA=w1052-h592',
